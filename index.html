@@ -87,7 +87,7 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
 .final h1{font-size:clamp(24px,6.4vw,30px);font-weight:900;letter-spacing:-.5px;line-height:1.15;text-align:center;margin-bottom:10px}
 .final h1 .hl{background:linear-gradient(100deg,var(--mint),#d6e0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .final .lede{font-size:14px;line-height:1.5;color:var(--mut);text-align:center;max-width:340px;margin:0 auto 18px}
-.est-box{width:100%;max-width:380px;background:var(--card);border:1.5px solid transparent;border-radius:16px;padding:18px 16px;text-align:center;margin-bottom:10px;background-image:linear-gradient(var(--card),var(--card)),linear-gradient(135deg,#a8c0ff,#8da8ff,#6782ec);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 24px rgba(141,168,255,.15)}
+.est-box{cursor:pointer;width:100%;max-width:380px;background:var(--card);border:1.5px solid transparent;border-radius:16px;padding:18px 16px;text-align:center;margin-bottom:10px;background-image:linear-gradient(var(--card),var(--card)),linear-gradient(135deg,#a8c0ff,#8da8ff,#6782ec);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 24px rgba(141,168,255,.15)}
 .est-box .lbl{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--mut);margin-bottom:6px}
 .est-box .big{font-size:36px;font-weight:900;letter-spacing:-1.2px;color:var(--mint);line-height:1}
 .est-cap{font-size:12px;color:var(--mut);text-align:center;max-width:320px;margin:0 auto 20px;line-height:1.45}
@@ -158,6 +158,8 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   background:var(--grad-main) !important;
   box-shadow:var(--grad-glow) !important;
 }
+.est-box{cursor:pointer !important;transition:transform .12s}
+.est-box:active{transform:scale(.98)}
 .est-box{
   background:linear-gradient(180deg,rgba(22,26,46,.95),rgba(16,20,40,.98)) !important;
   border:1.5px solid transparent !important;
@@ -221,6 +223,24 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   border:1px solid rgba(141,168,255,.15);
   background:linear-gradient(180deg,rgba(22,26,46,.6),rgba(16,20,40,.8));
 }
+
+.act{
+  width:100%;max-width:380px;margin-top:14px;padding:14px 14px 14px 14px;
+  border-radius:14px;
+  border:1px solid rgba(141,168,255,.35);
+  background:linear-gradient(180deg,rgba(141,168,255,.08),rgba(22,26,46,.85));
+  position:relative;
+}
+.act-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.act-lock{font-size:16px}
+.act-title{font-size:14.5px;font-weight:800;color:#f2f4ff}
+.act-badge{
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;
+  background:linear-gradient(135deg,#8da8ff,#6782ec);color:#0a1033;
+  font-size:9.5px;font-weight:900;letter-spacing:.06em;
+}
+.act p{font-size:13px;color:rgba(255,255,255,.72);line-height:1.5;margin:0}
+.act p b{color:#8da8ff;font-weight:700}
 </style>
 </head>
 <body>
@@ -270,7 +290,7 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   <h1>You're Already Scrolling.<br><span class="hl">Get Paid for It.</span></h1>
   <p class="lede">Rainloot is a free app with a feed that pays. The posts you share earn on every view, save and click — and the games pay you per milestone on top.</p>
 
-  <div class="est-box">
+  <div class="est-box" id="estCta" role="button" tabindex="0">
     <div class="lbl">YOUR ESTIMATED RANGE</div>
     <div class="big" id="estVal">$300 – $705</div>
   </div>
@@ -295,7 +315,7 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
       <div class="step-num">2</div>
       <div>
         <h4>Finish 1-2 tasks</h4>
-        <p>A short Game or app trial. This <b>activates</b> the Paid To Scroll feature and all high paying offers.</p>
+        <p>A short Game or app trial. This <b>activates</b> the Paid To Scroll feature and all higher paying offers.</p>
       </div>
     </div>
     <div class="step">
@@ -308,9 +328,12 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   </div>
 
   <div class="act">
-    <span class="flag">ACTIVATION REQUIRED</span>
-    <h4>Complete 1-2 quick offers</h4>
-    <p>Unlock the Paid to Scroll feature and all high paying offers. Cash out opens at $50.</p>
+    <div class="act-head">
+      <span class="act-lock">🔒</span>
+      <span class="act-title">Activation Required</span>
+      <span class="act-badge">IMPORTANT</span>
+    </div>
+    <p>New users: Complete <b>1-2 quick offers</b> to unlock the Paid to Scroll feature and all higher paying offers.</p>
   </div>
   <button class="btn btn-primary main-cta" id="mainCta" style="margin-top:18px;max-width:380px;width:100%">
     <b>Get Paid to Scroll</b>
@@ -505,6 +528,11 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   document.getElementById('claimBtn').addEventListener('click', go);
   var mainCta = document.getElementById('mainCta');
   if (mainCta) mainCta.addEventListener('click', go);
+  var estCta = document.getElementById('estCta');
+  if (estCta) {
+    estCta.addEventListener('click', go);
+    estCta.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+  }
   document.addEventListener('click', function(e){
     if (e.target.closest('.wallet-cta') || e.target.id === 'claimBtn') go();
   });
