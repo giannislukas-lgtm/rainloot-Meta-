@@ -56,6 +56,17 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
 .quiz-adv:disabled{opacity:.45;cursor:default}
 .quiz-reward{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(141,168,255,.08);border:1px solid rgba(141,168,255,.2);font-size:13px;color:var(--mint);display:none;align-items:center;gap:8px}
 .quiz-reward.show{display:flex}
+
+.calc{text-align:center;padding:32px 16px}
+.calc-spin{width:48px;height:48px;border:3px solid var(--line);border-top-color:var(--mint);border-radius:50%;margin:0 auto 18px;animation:spin 1s linear infinite}
+.calc-title{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--mint);margin-bottom:20px}
+.calc-steps{display:flex;flex-direction:column;align-items:center;gap:10px}
+.calc-step{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);font-weight:600}
+.calc-step .calc-icon{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.calc-step.active{color:var(--mint)}
+.calc-step.active .calc-icon{border-color:var(--mint);color:var(--mint)}
+.calc-step.done{color:#4ade80}
+.calc-step.done .calc-icon{background:#4ade80;border-color:#4ade80;color:#0a1033}
 .calc{text-align:center;padding:28px 10px}
 .calc-spin{width:42px;height:42px;border:3px solid var(--line);border-top-color:var(--mint);border-radius:50%;margin:0 auto 16px;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -113,6 +124,103 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
 
 .btn-primary::after,.quiz-adv::after{content:'';position:absolute;top:0;bottom:0;left:-45%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:sheen 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%{left:-45%}55%{left:130%}100%{left:130%}}
+
+.quiz-opts.list{display:flex;flex-direction:column;gap:10px}
+.quiz-opts.list .quiz-opt{flex-direction:row;align-items:center;min-height:58px;padding:12px 14px}
+.quiz-opts.list .quiz-opt .icon{width:32px;height:32px;font-size:18px}
+.quiz-opts.list .quiz-opt .radio{position:static;margin-left:auto}
+.quiz-opts.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-opts.grid .quiz-opt{flex-direction:column;align-items:flex-start;min-height:82px}
+.quiz-opts.grid .quiz-opt .radio{position:absolute;top:10px;right:10px}
+
+/* Gamified blue gradients */
+:root{
+  --grad-main:linear-gradient(135deg,#c7d7ff 0%,#8da8ff 35%,#6782ec 70%,#4c5fd4 100%);
+  --grad-soft:linear-gradient(180deg,#a8c0ff,#8da8ff 50%,#6782ec);
+  --grad-glow:0 0 28px rgba(141,168,255,.55),0 8px 24px rgba(103,130,236,.35);
+  --grad-border:linear-gradient(135deg,#d6e0ff,#8da8ff,#6782ec,#4c5fd4);
+}
+.bg{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(141,168,255,.28),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 20%,rgba(103,130,236,.18),transparent 55%),
+    radial-gradient(ellipse 45% 35% at 0% 80%,rgba(141,168,255,.12),transparent 50%),
+    linear-gradient(180deg,#0c1024 0%,#090b18 50%,#060814 100%);
+  animation:bgShift 12s ease-in-out infinite alternate;
+}
+@keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(8deg)}}
+.age-pill{
+  background:linear-gradient(135deg,rgba(141,168,255,.2),rgba(103,130,236,.12));
+  border:1px solid rgba(141,168,255,.5);
+  box-shadow:0 0 16px rgba(141,168,255,.25);
+}
+.btn-primary,.quiz-adv,.wallet-cta,.main-cta{
+  background:var(--grad-main) !important;
+  box-shadow:var(--grad-glow) !important;
+}
+.est-box{
+  background:linear-gradient(180deg,rgba(22,26,46,.95),rgba(16,20,40,.98)) !important;
+  border:1.5px solid transparent !important;
+  background-image:linear-gradient(180deg,rgba(22,26,46,.95),rgba(16,20,40,.98)),var(--grad-border) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,border-box !important;
+  box-shadow:0 0 32px rgba(141,168,255,.2),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.est-box .big{
+  background:var(--grad-main);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 12px rgba(141,168,255,.45));
+}
+.final h1 .hl{
+  background:var(--grad-main);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 16px rgba(141,168,255,.4));
+}
+.live-badge{
+  background:linear-gradient(135deg,rgba(141,168,255,.18),rgba(103,130,236,.1));
+  border:1px solid rgba(141,168,255,.45);
+  box-shadow:0 0 18px rgba(141,168,255,.25);
+}
+.step-num{
+  background:var(--grad-main) !important;
+  box-shadow:0 0 14px rgba(141,168,255,.5) !important;
+}
+.quiz-bar i{
+  background:var(--grad-main) !important;
+  box-shadow:0 0 10px rgba(141,168,255,.6);
+}
+.quiz-opt.sel{
+  border-color:#8da8ff !important;
+  background:linear-gradient(135deg,rgba(141,168,255,.2),rgba(103,130,236,.1)) !important;
+  box-shadow:0 0 0 1px #8da8ff,0 0 20px rgba(141,168,255,.3) !important;
+}
+.badge-wallet{
+  background:linear-gradient(135deg,rgba(141,168,255,.2),rgba(103,130,236,.12));
+  border-color:rgba(141,168,255,.5);
+}
+.act{
+  border:1px solid transparent;
+  background-image:linear-gradient(rgba(22,26,46,.9),rgba(22,26,46,.9)),linear-gradient(135deg,rgba(244,114,182,.5),rgba(141,168,255,.4));
+  background-origin:border-box;
+  background-clip:padding-box,border-box;
+}
+.ticker{
+  background:linear-gradient(90deg,rgba(16,20,40,.95),rgba(22,26,46,.95),rgba(16,20,40,.95));
+  border-bottom:1px solid rgba(141,168,255,.25);
+}
+.wallet-inner{
+  border:1px solid rgba(141,168,255,.25);
+  background:linear-gradient(180deg,rgba(22,26,46,.98),rgba(16,20,40,.98));
+  box-shadow:0 -4px 24px rgba(141,168,255,.12),0 10px 35px rgba(0,0,0,.5);
+}
+.steps{
+  border:1px solid rgba(141,168,255,.15);
+  background:linear-gradient(180deg,rgba(22,26,46,.6),rgba(16,20,40,.8));
+}
 </style>
 </head>
 <body>
@@ -204,6 +312,9 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
     <h4>Complete 1-2 quick offers</h4>
     <p>Unlock the Paid to Scroll feature and all high paying offers. Cash out opens at $50.</p>
   </div>
+  <button class="btn btn-primary main-cta" id="mainCta" style="margin-top:18px;max-width:380px;width:100%">
+    <b>Get Paid to Scroll</b>
+  </button>
 
   <div class="policies">
     18+ only. Rewards and payouts are subject to the Terms. Rainloot is not affiliated with Apple, Meta or any brand shown. Games pictured are examples only and may not be in the current offer list.<br><br>
@@ -261,9 +372,10 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
       t: "What's your earning goal?",
       s: 'This determines which deals to prioritize.',
       o: [
-        ['💰','$50–$150 / week','Extra spending money','low'],
-        ['📈','$150–$400 / week','Real side income','mid'],
-        ['🚀','$400–$700 / week','Maximize every hour','high']
+        ['💵','$50–$150 / week','Extra spending money','low'],
+        ['📈','$150–$400 / week','Solid side income','mid'],
+        ['⭐','$400–$700 / week','Replace a part-time job','high'],
+        ['⚡','Maximum possible','I want every dollar available','max']
       ]
     },
     {
@@ -296,7 +408,8 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
     var q = QUESTIONS[step];
     stepEl.textContent = 'STEP ' + (step+1) + ' OF ' + QUESTIONS.length;
     bar.style.width = Math.round(((step+1)/(QUESTIONS.length+1))*100) + '%';
-    var html = '<p class="quiz-q">' + q.t + '</p><p class="quiz-sub">' + q.s + '</p><div class="quiz-opts">';
+    var cols = q.o.length === 4 ? 'quiz-opts grid' : 'quiz-opts list';
+    var html = '<p class="quiz-q">' + q.t + '</p><p class="quiz-sub">' + q.s + '</p><div class="' + cols + '">';
     q.o.forEach(function(opt, i){
       html += '<button class="quiz-opt" data-i="' + i + '"><span class="icon">' + opt[0] + '</span><div class="txt"><b>' + opt[1] + '</b>' + (opt[2] ? '<small>' + opt[2] + '</small>' : '') + '</div><span class="radio"></span></button>';
     });
@@ -325,21 +438,25 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   function showCalc(){
     stepEl.textContent = 'CALCULATING…';
     bar.style.width = '90%';
-    body.innerHTML = '<div class="calc"><div class="calc-spin"></div><p class="calc-title">CALCULATING YOUR ESTIMATE…</p><div class="calc-step" id="c1"><span>•</span> Matching available game tests</div><div class="calc-step" id="c2"><span>•</span> Calculating base earnings</div><div class="calc-step" id="c3"><span>•</span> Applying boosted rate</div></div>';
+    body.innerHTML = '<div class="calc"><div class="calc-spin"></div><p class="calc-title">CALCULATING YOUR ESTIMATE…</p><div class="calc-steps"><div class="calc-step" id="c1"><span class="calc-icon">○</span> Matching available game tests</div><div class="calc-step" id="c2"><span class="calc-icon">○</span> Calculating base earnings</div><div class="calc-step" id="c3"><span class="calc-icon">○</span> Applying boosted rate</div></div></div>';
     var steps = ['c1','c2','c3'];
     var i = 0;
     function next(){
-      if (i > 0) document.getElementById(steps[i-1]).className = 'calc-step done';
+      if (i > 0) {
+        var prev = document.getElementById(steps[i-1]);
+        prev.className = 'calc-step done';
+        prev.querySelector('.calc-icon').textContent = '✓';
+      }
       if (i < steps.length){
-        document.getElementById(steps[i]).className = 'calc-step active';
+        var cur = document.getElementById(steps[i]);
+        cur.className = 'calc-step active';
         i++;
-        setTimeout(next, 800);
+        setTimeout(next, 900);
       } else {
-        document.getElementById(steps[steps.length-1]).className = 'calc-step done';
-        setTimeout(finishQuiz, 500);
+        setTimeout(finishQuiz, 600);
       }
     }
-    setTimeout(next, 400);
+    setTimeout(next, 500);
   }
 
   function finishQuiz(){
@@ -386,6 +503,8 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   // CTA
   function go(){ location.href = AFFILIATE; }
   document.getElementById('claimBtn').addEventListener('click', go);
+  var mainCta = document.getElementById('mainCta');
+  if (mainCta) mainCta.addEventListener('click', go);
   document.addEventListener('click', function(e){
     if (e.target.closest('.wallet-cta') || e.target.id === 'claimBtn') go();
   });
