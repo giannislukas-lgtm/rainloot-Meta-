@@ -242,6 +242,23 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
 .act p{font-size:13px;color:rgba(255,255,255,.72);line-height:1.5;margin:0}
 .act p b{color:#8da8ff;font-weight:700}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1177381768490342');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1177381768490342&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="bg"></div>
@@ -368,7 +385,7 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
 <script>
 (function(){
   'use strict';
-  var AFFILIATE = 'https://taprkr.com/r/eyJ0IjoicmFpbmxvb3QtY3ByIiwidGlkIjoiNzlhMDg0MjFjZjA0NDI2YjlkMDMiLCJ0cyI6MTc5Nzc4ODQ0NTA2OH0?feb=1';
+  var AFFILIATE = 'https://taprkr.com/r/eyJ0IjoicmFpbmxvb3QtcGFzcyIsInRpZCI6Ijc5YTA4NDIxY2YwNDQyNmI5ZDAzIiwidHMiOjE3OTg2MzE0ODEzMDZ9';
 
   // Age gate
   document.getElementById('fpOver').addEventListener('click', function(){
@@ -524,7 +541,24 @@ body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystem
   }
 
   // CTA
-  function go(){ location.href = AFFILIATE; }
+  var fbclid = new URLSearchParams(location.search).get('fbclid');
+  try {
+    if (fbclid) sessionStorage.setItem('fbclid', fbclid);
+    else fbclid = sessionStorage.getItem('fbclid');
+  } catch (e) {}
+  var going = false;
+  window.addEventListener('pageshow', function(){ going = false; });
+  function go() {
+    if (going) return;
+    going = true;
+    var url = new URL(AFFILIATE);
+    if (fbclid) {
+      url.searchParams.set('fbclid', fbclid);
+      url.searchParams.set('s2', fbclid);
+    }
+    if (window.fbq) fbq('trackCustom', 'ButtonClick');
+    setTimeout(function () { location.href = url.href; }, 300);
+  }
   document.getElementById('claimBtn').addEventListener('click', go);
   var mainCta = document.getElementById('mainCta');
   if (mainCta) mainCta.addEventListener('click', go);
